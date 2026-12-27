@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Nearbuy user account profile and RBAC role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "SHOP_OWNER", "SHOP_STAFF", "SUPER_ADMIN"] },
+        "savedLocationName": { "type": "string" },
+        "savedLat": { "type": "number" },
+        "savedLng": { "type": "number" },
+        "preferredRadiusKm": { "type": "integer" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "preferredRadiusKm", "suspended", "createdAt", "updatedAt"]
+    },
+    "ShopCategory": {
+      "title": "ShopCategory",
+      "description": "Platform shop category managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Product taxonomy category managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "active", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Verified or pending local business listing; may be UNCLAIMED or CLAIMED.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownershipStatus": { "type": "string", "enum": ["CLAIMED", "UNCLAIMED"] },
+        "suggestedBy": { "type": "string" },
+        "name": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "description": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "openingHours": { "type": "string" },
+        "openNow": { "type": "boolean" },
+        "logoUri": { "type": "string" },
+        "coverPhotoUri": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "activeProductCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownershipStatus", "name", "categoryId", "categoryName", "address", "latitude", "longitude", "openingHours", "openNow", "approvalStatus", "ratingAvg", "ratingCount", "activeProductCount", "createdAt", "updatedAt"]
+    },
+    "ShopSuggestion": {
+      "title": "ShopSuggestion",
+      "description": "Community-submitted missing shop suggestion stored separately from verified shops.",
+      "type": "object",
+      "properties": {
+        "submittedBy": { "type": "string" },
+        "submittedByName": { "type": "string" },
+        "name": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "notes": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "MORE_INFO_REQUESTED", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdShopId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["submittedBy", "submittedByName", "name", "categoryId", "categoryName", "address", "latitude", "longitude", "status", "createdAt", "updatedAt"]
+    },
+    "OwnershipClaim": {
+      "title": "OwnershipClaim",
+      "description": "Verification request to claim an unclaimed public shop listing.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "claimantId": { "type": "string" },
+        "claimantName": { "type": "string" },
+        "claimantEmail": { "type": "string" },
+        "businessRole": { "type": "string" },
+        "verificationPhone": { "type": "string" },
+        "verificationEmail": { "type": "string" },
+        "evidenceNotes": { "type": "string" },
+        "evidencePhotoUri": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "shopName", "claimantId", "claimantName", "businessRole", "verificationPhone", "evidenceNotes", "status", "createdAt", "updatedAt"]
+    },
+    "ShopInvite": {
+      "title": "ShopInvite",
+      "description": "Owner-issued staff invitation scoped by email and permission flags.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "staffEmail": { "type": "string" },
+        "canEditInventory": { "type": "boolean" },
+        "canUpdatePrices": { "type": "boolean" },
+        "canToggleOpen": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REVOKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "shopName", "ownerId", "staffEmail", "canEditInventory", "canUpdatePrices", "canToggleOpen", "status", "createdAt", "updatedAt"]
+    },
+    "ShopStaff": {
+      "title": "ShopStaff",
+      "description": "Active staff assignment granting scoped permissions on one shop.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "inviteId": { "type": "string" },
+        "staffUid": { "type": "string" },
+        "staffEmail": { "type": "string" },
+        "staffName": { "type": "string" },
+        "canEditInventory": { "type": "boolean" },
+        "canUpdatePrices": { "type": "boolean" },
+        "canToggleOpen": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "shopName", "ownerId", "inviteId", "staffUid", "staffEmail", "staffName", "canEditInventory", "canUpdatePrices", "canToggleOpen", "active", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative and RBAC audit trail.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Shared catalog product that can exist across multiple shops.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "normalizedName": { "type": "string" },
+        "brand": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "unit": { "type": "string" },
+        "aliases": { "type": "array" },
+        "catalogPublic": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "normalizedName", "brand", "categoryId", "categoryName", "unit", "aliases", "catalogPublic", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ShopInventory": {
+      "title": "ShopInventory",
+      "description": "Links a shop to a product with live price, stock quantity, and availability status.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopOwnerId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "shopCategoryId": { "type": "string" },
+        "shopLat": { "type": "number" },
+        "shopLng": { "type": "number" },
+        "shopApprovalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "brand": { "type": "string" },
+        "productCategoryName": { "type": "string" },
+        "unit": { "type": "string" },
+        "aliases": { "type": "array" },
+        "price": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "availabilityStatus": { "type": "string", "enum": ["IN_STOCK", "LOW_STOCK", "OUT_OF_STOCK"] },
+        "lastUpdated": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "shopOwnerId", "shopName", "shopCategoryId", "shopLat", "shopLng", "shopApprovalStatus", "productId", "productName", "brand", "productCategoryName", "unit", "aliases", "price", "quantity", "availabilityStatus", "lastUpdated", "createdAt", "updatedAt"]
+    },
+    "InventoryHistory": {
+      "title": "InventoryHistory",
+      "description": "Immutable audit record of price and stock availability updates.",
+      "type": "object",
+      "properties": {
+        "inventoryId": { "type": "string" },
+        "shopId": { "type": "string" },
+        "shopOwnerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "previousPrice": { "type": "number" },
+        "newPrice": { "type": "number" },
+        "previousQuantity": { "type": "integer" },
+        "newQuantity": { "type": "integer" },
+        "previousStatus": { "type": "string", "enum": ["IN_STOCK", "LOW_STOCK", "OUT_OF_STOCK"] },
+        "newStatus": { "type": "string", "enum": ["IN_STOCK", "LOW_STOCK", "OUT_OF_STOCK"] },
+        "changedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inventoryId", "shopId", "shopOwnerId", "productId", "productName", "previousPrice", "newPrice", "previousQuantity", "newQuantity", "previousStatus", "newStatus", "changedBy", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review and 1-5 star rating for a local shop.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "userId", "userName", "rating", "comment", "visibility", "createdAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User's bookmarked favorite shop.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "shopName", "categoryName", "createdAt"]
+    },
+    "SearchHistory": {
+      "title": "SearchHistory",
+      "description": "User's personal search history entry.",
+      "type": "object",
+      "properties": {
+        "queryText": { "type": "string" },
+        "radiusKm": { "type": "integer" },
+        "resultCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["queryText", "radiusKm", "resultCount", "createdAt"]
+    },
+    "SearchLog": {
+      "title": "SearchLog",
+      "description": "Non-PII aggregated customer product search demand signal.",
+      "type": "object",
+      "properties": {
+        "queryText": { "type": "string" },
+        "normalizedQuery": { "type": "string" },
+        "radiusKm": { "type": "integer" },
+        "resultCount": { "type": "integer" },
+        "userId": { "type": "string" },
+        "sharedWithMerchants": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["queryText", "normalizedQuery", "radiusKm", "resultCount", "userId", "sharedWithMerchants", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profile & RBAC role." },
+    "/users/{userId}/favorites/{shopId}": { "schema": { "$ref": "#/entities/Favorite" }, "description": "User favorite shops." },
+    "/users/{userId}/search_history/{searchId}": { "schema": { "$ref": "#/entities/SearchHistory" }, "description": "User search history." },
+    "/shop_categories/{categoryId}": { "schema": { "$ref": "#/entities/ShopCategory" }, "description": "Shop categories." },
+    "/product_categories/{categoryId}": { "schema": { "$ref": "#/entities/ProductCategory" }, "description": "Product categories." },
+    "/shops/{shopId}": { "schema": { "$ref": "#/entities/Shop" }, "description": "Registered/unclaimed local shops." },
+    "/shop_suggestions/{suggestionId}": { "schema": { "$ref": "#/entities/ShopSuggestion" }, "description": "Community shop suggestions awaiting admin moderation." },
+    "/ownership_claims/{claimId}": { "schema": { "$ref": "#/entities/OwnershipClaim" }, "description": "Shop ownership claim requests for unclaimed listings." },
+    "/shop_invites/{inviteId}": { "schema": { "$ref": "#/entities/ShopInvite" }, "description": "Owner-issued staff invitations." },
+    "/shop_staff/{staffDocId}": { "schema": { "$ref": "#/entities/ShopStaff" }, "description": "Active shop staff assignments." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin/RBAC audit logs." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Shared product catalog." },
+    "/shop_inventory/{inventoryId}": { "schema": { "$ref": "#/entities/ShopInventory" }, "description": "Per-shop inventory." },
+    "/inventory_history/{historyId}": { "schema": { "$ref": "#/entities/InventoryHistory" }, "description": "Inventory change history." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Public shop reviews." },
+    "/search_logs/{logId}": { "schema": { "$ref": "#/entities/SearchLog" }, "description": "Anonymized customer search demand logs." }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Nearbuy",
+  "description": "Local shop discovery and real-time product inventory finder with GPS radius search, interactive map, shop owner dashboard, and platform admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
